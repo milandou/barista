@@ -444,38 +444,66 @@ class _Categories extends StatelessWidget {
     'pack': 'pack_matin'
   };
 
+  /// Photo du premier produit de la catégorie qui en a une.
+  String? _photo(String categorie) => cat.produits
+      .where((p) =>
+          p.categorie == categorie && VisuelProduit.estPhoto(p.image))
+      .firstOrNull
+      ?.image;
+
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(Dim.marge, 24, Dim.marge, 0),
-        child: MediaQuery.withClampedTextScaling(
-          maxScaleFactor: 1.4,
-          child: Row(children: [
-            for (final (i, c) in cat.categories.indexed) ...[
-              if (i > 0) const SizedBox(width: 10),
-              Expanded(
-                child: Pressable(
-                  onTap: () => NavigationPrincipale.catalogue(
-                      context, FiltresProduits(categorie: c.id)),
-                  child: Column(children: [
-                    AspectRatio(
-                        aspectRatio: 1,
-                        child: ClipRRect(
-                            borderRadius: BorderRadius.circular(Dim.rayon),
-                            child: Vitrine(
-                                visuel: _visuels[c.id] ?? 'gobelet',
-                                marge: const EdgeInsets.all(5)))),
-                    const SizedBox(height: 8),
-                    Text(c.nom,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTextes.corps.copyWith(
-                            fontSize: 13, fontWeight: FontWeight.w700)),
-                  ]),
-                ),
-              ),
-            ],
-          ]),
-        ),
+  Widget build(BuildContext context) {
+    final l = cat.categories;
+    // Jusqu'à quatre, elles se partagent la largeur ; au-delà, elles défilent.
+    final defile = l.length > 4;
+    // Le plus long mot (« Rafraîchissantes ») doit tenir sans être coupé.
+    final largeur =
+        MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.4).scale(128);
+    final tuiles = Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      for (final (i, c) in l.indexed) ...[
+        if (i > 0) const SizedBox(width: 10),
+        if (defile)
+          SizedBox(width: largeur, child: _tuile(context, c))
+        else
+          Expanded(child: _tuile(context, c)),
+      ],
+    ]);
+    return Padding(
+      padding: const EdgeInsets.only(top: 24),
+      child: MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.4,
+        child: defile
+            ? SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: Dim.marge),
+                child: tuiles)
+            : Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Dim.marge),
+                child: tuiles),
+      ),
+    );
+  }
+
+  Widget _tuile(BuildContext context, Categorie c) => Pressable(
+        onTap: () => NavigationPrincipale.catalogue(
+            context, FiltresProduits(categorie: c.id)),
+        child: Column(children: [
+          AspectRatio(
+              aspectRatio: 1,
+              child: ClipRRect(
+                  borderRadius: BorderRadius.circular(Dim.rayon),
+                  child: Vitrine(
+                      visuel: _visuels[c.id] ?? 'gobelet',
+                      image: _photo(c.id),
+                      marge: const EdgeInsets.all(5)))),
+          const SizedBox(height: 8),
+          Text(c.nom,
+              maxLines: 3,
+              textAlign: TextAlign.center,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextes.corps.copyWith(
+                  fontSize: 11.5, height: 1.25, fontWeight: FontWeight.w700)),
+        ]),
       );
 }
 

@@ -175,7 +175,7 @@ class CarteProduit extends StatelessWidget {
   /// Hauteur nécessaire selon la taille de texte choisie par l'utilisateur.
   static double hauteur(BuildContext context) =>
       168 +
-      MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.6).scale(100);
+      MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.6).scale(118);
 
   @override
   Widget build(BuildContext context) {
@@ -238,9 +238,9 @@ class CarteProduit extends StatelessWidget {
                             color: AppColors.grisTexte)),
                     const SizedBox(height: 2),
                     Text(produit.nom,
-                        maxLines: 1,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: AppTextes.sousTitre),
+                        style: AppTextes.sousTitre.copyWith(height: 1.2)),
                     const SizedBox(height: 2),
                     Text(
                         plusieurs
