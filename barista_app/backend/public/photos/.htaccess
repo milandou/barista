@@ -1,0 +1,11 @@
+# Dossier d'images uniquement : rien ne s'y exécute.
+<FilesMatch "\.(jpg|png|webp)$">
+    Require all granted
+</FilesMatch>
+<FilesMatch "\.(?!(jpg|png|webp)$)[^.]*$">
+    Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options nosniff
+    Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>

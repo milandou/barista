@@ -1,0 +1,107 @@
+{
+  "categories": [
+    {"id": "chaud", "nom": "Chaud", "icone": "chaud"},
+    {"id": "froid", "nom": "Froid", "icone": "froid"},
+    {"id": "snack", "nom": "Snack", "icone": "snack"},
+    {"id": "pack", "nom": "Packs", "icone": "pack"}
+  ],
+  "happy_hour": {"debut": 15, "fin": 17, "remise": 20, "categories": ["chaud", "froid"]},
+  "bannieres": [
+    {"id": "cafe-du-jour", "image": "assets/images/banner.webp", "sur_titre": "Torréfaction artisanale", "titre": "Café du jour : Macchiato",
+     "badge": "", "bouton": "Découvrir", "lien_type": "produit", "lien_id": "macchiato"},
+    {"id": "nouveau-mocha", "image": "assets/images/banner2.webp", "sur_titre": "Chocolat noir intense", "titre": "Nouveau : Mocha",
+     "badge": "", "bouton": "Goûter", "lien_type": "produit", "lien_id": "mocha"},
+    {"id": "happy-hour", "image": "assets/images/banner3.webp", "sur_titre": "", "titre": "Happy Hour",
+     "badge": "", "bouton": "", "lien_type": "happy_hour", "lien_id": ""}
+  ],
+  "produits": [
+    {"id": "espresso", "nom": "Espresso", "marque": "Barista", "categorie": "chaud", "visuel": "espresso", "image": null,
+     "description": "Un shot court et intense, torréfaction artisanale.", "notes": ["Intense", "Court", "Torréfaction artisanale"],
+     "commandes": 128, "nouveau": false, "remise": 0, "disponible": true,
+     "formats": [
+       {"id": "espresso-simple", "nom": "Simple", "volume": "4 cl", "unites": 1, "prix": 2500, "disponible": true},
+       {"id": "espresso-double", "nom": "Double", "volume": "8 cl", "unites": 1, "prix": 3500, "disponible": true}]},
+    {"id": "cappuccino", "nom": "Cappuccino", "marque": "Barista", "categorie": "chaud", "visuel": "cappuccino", "image": null,
+     "description": "Espresso, mousse de lait onctueuse et cacao.", "notes": ["Onctueux", "Mousse de lait", "Cacao"],
+     "commandes": 96, "nouveau": false, "remise": 0, "disponible": true,
+     "formats": [
+       {"id": "cappuccino-25", "nom": "Moyen", "volume": "25 cl", "unites": 1, "prix": 3800, "disponible": true},
+       {"id": "cappuccino-35", "nom": "Grand", "volume": "35 cl", "unites": 1, "prix": 4600, "disponible": true}]},
+    {"id": "latte", "nom": "Latte", "marque": "Barista", "categorie": "chaud", "visuel": "latte", "image": null,
+     "description": "Lait vapeur, espresso doux, fine mousse.", "notes": ["Doux", "Lait vapeur", "Fine mousse"],
+     "commandes": 84, "nouveau": false, "remise": 0, "disponible": true,
+     "formats": [
+       {"id": "latte-25", "nom": "Moyen", "volume": "25 cl", "unites": 1, "prix": 4200, "disponible": true},
+       {"id": "latte-35", "nom": "Grand", "volume": "35 cl", "unites": 1, "prix": 5000, "disponible": true}]},
+    {"id": "mocha", "nom": "Mocha", "marque": "Barista", "categorie": "chaud", "visuel": "mocha", "image": null,
+     "description": "Chocolat noir intense et espresso.", "notes": ["Gourmand", "Chocolat noir", "Espresso"],
+     "commandes": 71, "nouveau": true, "remise": 0, "disponible": true,
+     "formats": [
+       {"id": "mocha-25", "nom": "Moyen", "volume": "25 cl", "unites": 1, "prix": 4800, "disponible": true},
+       {"id": "mocha-35", "nom": "Grand", "volume": "35 cl", "unites": 1, "prix": 5600, "disponible": true}]},
+    {"id": "americain", "nom": "Américain", "marque": "Barista", "categorie": "chaud", "visuel": "americain", "image": null,
+     "description": "Espresso allongé à l'eau chaude.", "notes": ["Léger", "Allongé"],
+     "commandes": 0, "nouveau": false, "remise": 0, "disponible": true,
+     "formats": [
+       {"id": "americain-25", "nom": "Moyen", "volume": "25 cl", "unites": 1, "prix": 3000, "disponible": true},
+       {"id": "americain-35", "nom": "Grand", "volume": "35 cl", "unites": 1, "prix": 3600, "disponible": true}]},
+    {"id": "macchiato", "nom": "Macchiato", "marque": "Barista", "categorie": "chaud", "visuel": "macchiato", "image": null,
+     "description": "Espresso taché d'une mousse de lait.", "notes": ["Équilibré", "Touche de lait"],
+     "commandes": 0, "nouveau": false, "remise": 0, "disponible": true,
+     "formats": [
+       {"id": "macchiato-8", "nom": "Classique", "volume": "8 cl", "unites": 1, "prix": 3500, "disponible": true}]},
+    {"id": "iced-latte", "nom": "Iced Latte", "marque": "Barista", "categorie": "froid", "visuel": "iced_latte", "image": null,
+     "description": "Latte glacé, parfait pour les après-midis chauds.", "notes": ["Glacé", "Doux", "Lait"],
+     "commandes": 0, "nouveau": false, "remise": 10, "disponible": true,
+     "formats": [
+       {"id": "iced-latte-35", "nom": "Moyen", "volume": "35 cl", "unites": 1, "prix": 4500, "disponible": true},
+       {"id": "iced-latte-50", "nom": "Grand", "volume": "50 cl", "unites": 1, "prix": 5500, "disponible": true}]},
+    {"id": "cold-brew", "nom": "Cold Brew", "marque": "Barista", "categorie": "froid", "visuel": "cold_brew", "image": null,
+     "description": "Infusion à froid 12h, doux et rafraîchissant.", "notes": ["Infusé 12 h", "Doux", "Rafraîchissant"],
+     "commandes": 0, "nouveau": false, "remise": 0, "disponible": true,
+     "formats": [
+       {"id": "cold-brew-33", "nom": "Bouteille", "volume": "33 cl", "unites": 1, "prix": 4000, "disponible": true},
+       {"id": "cold-brew-33x4", "nom": "Lot de 4", "volume": "4 × 33 cl", "unites": 4, "prix": 14500, "disponible": true},
+       {"id": "cold-brew-33x6", "nom": "Lot de 6", "volume": "6 × 33 cl", "unites": 6, "prix": 21000, "disponible": false}]},
+    {"id": "frozen-coffee", "nom": "Frozen Coffee", "marque": "Frozen Barista", "categorie": "froid", "visuel": "gobelet",
+     "image": "assets/images/produits/frozen_coffee.webp",
+     "description": "Café glacé onctueux, servi en gobelet.", "notes": ["Glacé", "Onctueux", "Café"],
+     "commandes": 0, "nouveau": true, "remise": 0, "disponible": true,
+     "formats": [
+       {"id": "frozen-coffee-50", "nom": "Gobelet", "volume": "50 cl", "unites": 1, "prix": 5000, "disponible": true}]},
+    {"id": "frozen-tea", "nom": "Frozen Tea", "marque": "Frozen Barista", "categorie": "froid", "visuel": "gobelet",
+     "image": "assets/images/produits/frozen_tea.webp",
+     "description": "Thé glacé onctueux, servi en gobelet.", "notes": ["Glacé", "Onctueux", "Thé"],
+     "commandes": 0, "nouveau": true, "remise": 0, "disponible": true,
+     "formats": [
+       {"id": "frozen-tea-50", "nom": "Gobelet", "volume": "50 cl", "unites": 1, "prix": 5000, "disponible": true}]},
+    {"id": "croissant", "nom": "Croissant", "marque": "Barista", "categorie": "snack", "visuel": "croissant", "image": null,
+     "description": "Pur beurre, cuit sur place.", "notes": ["Pur beurre", "Cuit sur place"],
+     "commandes": 0, "nouveau": false, "remise": 0, "disponible": true,
+     "formats": [
+       {"id": "croissant-1", "nom": "À l'unité", "volume": "1 pièce", "unites": 1, "prix": 1500, "disponible": true},
+       {"id": "croissant-4", "nom": "Lot de 4", "volume": "4 pièces", "unites": 4, "prix": 5400, "disponible": true}]},
+    {"id": "cookie", "nom": "Cookie", "marque": "Barista", "categorie": "snack", "visuel": "cookie", "image": null,
+     "description": "Chocolat noir et noix de pécan.", "notes": ["Chocolat noir", "Noix de pécan"],
+     "commandes": 0, "nouveau": false, "remise": 0, "disponible": true,
+     "formats": [
+       {"id": "cookie-1", "nom": "À l'unité", "volume": "1 pièce", "unites": 1, "prix": 1200, "disponible": true},
+       {"id": "cookie-6", "nom": "Boîte de 6", "volume": "6 pièces", "unites": 6, "prix": 6300, "disponible": true}]},
+    {"id": "pack-matin", "nom": "Pack Matin", "marque": "Barista", "categorie": "pack", "visuel": "pack_matin", "image": null,
+     "description": "Deux cappuccinos et deux croissants pour bien commencer la journée.", "notes": ["Pour 2", "Petit-déjeuner"],
+     "contenu": [
+       {"format_id": "cappuccino-25", "nom": "Cappuccino 25 cl", "quantite": 2},
+       {"format_id": "croissant-1", "nom": "Croissant", "quantite": 2}],
+     "commandes": 0, "nouveau": false, "remise": 0, "disponible": true,
+     "formats": [
+       {"id": "pack-matin-2", "nom": "Pour 2", "volume": "4 articles", "unites": 1, "prix": 9500, "disponible": true}]},
+    {"id": "duo-frozen", "nom": "Duo Frozen", "marque": "Frozen Barista", "categorie": "pack", "visuel": "duo_frozen", "image": null,
+     "description": "Un Frozen Coffee et un Frozen Tea à partager.", "notes": ["À partager", "Glacé"],
+     "contenu": [
+       {"format_id": "frozen-coffee-50", "nom": "Frozen Coffee 50 cl", "quantite": 1},
+       {"format_id": "frozen-tea-50", "nom": "Frozen Tea 50 cl", "quantite": 1}],
+     "commandes": 0, "nouveau": false, "remise": 0, "disponible": true,
+     "formats": [
+       {"id": "duo-frozen-2", "nom": "Pour 2", "volume": "2 × 50 cl", "unites": 1, "prix": 9000, "disponible": true}]}
+  ]
+}

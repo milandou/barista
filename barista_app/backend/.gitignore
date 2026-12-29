@@ -1,0 +1,5 @@
+.env
+*.sqlite
+public/photos/*
+!public/photos/.htaccess
+comptes_test.txt
